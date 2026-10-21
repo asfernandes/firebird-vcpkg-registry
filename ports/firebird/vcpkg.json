@@ -31,7 +31,6 @@
   "features": {
     "chacha": {
       "description": "Build the ChaCha wire encryption plugin",
-      "supports": "!(windows & arm64)",
       "dependencies": [
         "libtomcrypt"
       ]
