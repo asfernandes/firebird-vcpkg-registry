@@ -4,11 +4,10 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     # FIXME:
     REPO asfernandes/firebird
-    REF 468842eba588d6da0eab61b7fd2a75c0a6cdc94b
-    SHA512 b75ba47e38145a4db64a1d1b2db253915e4d66c27e9c5eb7c901e866a4ae385801141d21cf1f77dfaf049c088349387b2501b9c2af361f0ceb6be8b522de0dc3
+    REF 2ec72a454aa4b640455e58b9fc0950dbd64a9186
+    SHA512 9b0bfa95acbf00092152468bcf4f6b007c711573e2c1f757ba724fe5c90ef491e48e7a8e3350f37a72fbfbb83cde31578badd1b810991fb39e89543d715924cf
     HEAD_REF master
     PATCHES
-        static-build.patch
         windows-paths.patch
         osx-icu-rpath.patch
         osx-unvcpkg.patch
