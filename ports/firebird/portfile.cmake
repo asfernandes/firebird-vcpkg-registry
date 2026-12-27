@@ -1,3 +1,4 @@
+# The debug client locates firebird.msg and tzdata relative to its own root (<triplet>/debug).
 set(VCPKG_POLICY_ALLOW_DEBUG_SHARE enabled)
 
 vcpkg_from_github(
