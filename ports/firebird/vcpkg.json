@@ -14,15 +14,6 @@
     },
     "libtommath",
     {
-      "name": "ncurses",
-      "host": true,
-      "platform": "!windows"
-    },
-    {
-      "name": "re2",
-      "host": true
-    },
-    {
       "name": "zlib",
       "host": true,
       "platform": "linux | windows"

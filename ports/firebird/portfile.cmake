@@ -10,6 +10,8 @@ vcpkg_from_github(
         windows-paths.patch
         osx-icu-rpath.patch
         osx-unvcpkg.patch
+        client-only-termcap.patch
+        client-only-re2.patch
 )
 
 # Only decNumber, ttmath and ICU's tzdata are used from the bundled third-party sources.
