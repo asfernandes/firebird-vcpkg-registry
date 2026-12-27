@@ -2,10 +2,9 @@ set(VCPKG_POLICY_ALLOW_DEBUG_SHARE enabled)
 
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
-    # FIXME:
-    REPO asfernandes/firebird
-    REF 2ec72a454aa4b640455e58b9fc0950dbd64a9186
-    SHA512 9b0bfa95acbf00092152468bcf4f6b007c711573e2c1f757ba724fe5c90ef491e48e7a8e3350f37a72fbfbb83cde31578badd1b810991fb39e89543d715924cf
+    REPO FirebirdSQL/firebird
+    REF v5.0.5
+    SHA512 6908ad0febe399c9ca9df016fd33198af41cbfffe9b4f91e160aab48a852cb2f946047a6125bb8db8e2d0137a4f632138c80d3915a56316e27a5dba902889f7b
     HEAD_REF master
     PATCHES
         windows-paths.patch
