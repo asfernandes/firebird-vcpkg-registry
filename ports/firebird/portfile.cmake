@@ -1,10 +1,11 @@
-# The debug client locates firebird.msg and tzdata relative to its own root (<triplet>/debug).
+# The client resolves plugins, firebird.msg and tzdata from a single root directory.
+# Plugins are binaries that differ between release and debug, so the debug client's root is <triplet>/debug.
 set(VCPKG_POLICY_ALLOW_DEBUG_SHARE enabled)
 
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO FirebirdSQL/firebird
-    REF v5.0.5
+    REF "v${VERSION}"
     SHA512 6908ad0febe399c9ca9df016fd33198af41cbfffe9b4f91e160aab48a852cb2f946047a6125bb8db8e2d0137a4f632138c80d3915a56316e27a5dba902889f7b
     HEAD_REF master
     PATCHES
@@ -39,9 +40,12 @@ file(
 )
 
 vcpkg_install_copyright(
+    COMMENT "Firebird is distributed under the IPL and the IDPL. It includes decNumber (ICU-license.html) and TTMath (ttmathmisc.h)."
     FILE_LIST
         "${SOURCE_PATH}/builds/install/misc/IPLicense.txt"
         "${SOURCE_PATH}/builds/install/misc/IDPLicense.txt"
+        "${SOURCE_PATH}/extern/decNumber/ICU-license.html"
+        "${SOURCE_PATH}/extern/ttmath/ttmathmisc.h"
 )
 
 file(

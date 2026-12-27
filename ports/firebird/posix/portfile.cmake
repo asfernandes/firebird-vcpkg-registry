@@ -1,4 +1,4 @@
-	# In Linux, we adjust rpaths to be more precise than what vcpkg does by default.
+# In Linux, we adjust rpaths to be more precise than what vcpkg does by default.
 set(VCPKG_FIXUP_ELF_RPATH OFF)
 #set(VCPKG_FIXUP_MACHO_RPATH OFF)
 
@@ -58,15 +58,15 @@ if(NOT VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "release")
         DESTINATION "${CURRENT_PACKAGES_DIR}"
     )
 
-	file(GLOB FIREBIRD_RELEASE_LIBS
-		"${SOURCE_COPY_REL_PATH}/gen/Release/firebird/lib/libfbclient*"
-	)
+    file(GLOB FIREBIRD_RELEASE_LIBS
+        "${SOURCE_COPY_REL_PATH}/gen/Release/firebird/lib/libfbclient*"
+    )
 
-	file(
-		INSTALL ${FIREBIRD_RELEASE_LIBS}
-		DESTINATION "${CURRENT_PACKAGES_DIR}/lib"
-		USE_SOURCE_PERMISSIONS
-	)
+    file(
+        INSTALL ${FIREBIRD_RELEASE_LIBS}
+        DESTINATION "${CURRENT_PACKAGES_DIR}/lib"
+        USE_SOURCE_PERMISSIONS
+    )
 
     file(GLOB PLUGINS_FILES_RELEASE
         "${SOURCE_COPY_REL_PATH}/gen/Release/firebird/plugins/*"
@@ -105,15 +105,15 @@ endif()
 if(NOT VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "debug")
     set(SOURCE_COPY_DBG_PATH "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-dbg")
 
-	file(GLOB FIREBIRD_DEBUG_LIBS
-		"${SOURCE_COPY_DBG_PATH}/gen/Debug/firebird/lib/libfbclient*"
-	)
+    file(GLOB FIREBIRD_DEBUG_LIBS
+        "${SOURCE_COPY_DBG_PATH}/gen/Debug/firebird/lib/libfbclient*"
+    )
 
-	file(
-		INSTALL ${FIREBIRD_DEBUG_LIBS}
-		DESTINATION "${CURRENT_PACKAGES_DIR}/debug/lib"
-		USE_SOURCE_PERMISSIONS
-	)
+    file(
+        INSTALL ${FIREBIRD_DEBUG_LIBS}
+        DESTINATION "${CURRENT_PACKAGES_DIR}/debug/lib"
+        USE_SOURCE_PERMISSIONS
+    )
 
     file(GLOB PLUGINS_FILES_DEBUG
         "${SOURCE_COPY_DBG_PATH}/gen/Debug/firebird/plugins/*"

@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   build:
-    name: ${{ inputs.port }} example on ${{ matrix.os }} (${{ matrix.linkage }})
+    name: ${{ inputs.port }} example on ${{ matrix.os }} (${{ matrix.triplet }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -70,6 +70,14 @@ jobs:
             linkage: dynamic
             triplet: x64-windows
             architecture: x64
+          - os: windows-latest
+            linkage: dynamic
+            triplet: x64-windows-release
+            architecture: x64
+          - os: windows-latest
+            linkage: dynamic
+            triplet: x86-windows
+            architecture: x86
           - os: windows-11-arm
             linkage: static
             triplet: arm64-windows-static-md
@@ -398,6 +406,10 @@ jobs:
             set "VS_HOST_ARCH=arm64"
             set "CMAKE_ARCH=ARM64"
             set "VC_COMPONENT=Microsoft.VisualStudio.Component.VC.Tools.ARM64"
+          )
+          if /i "%VCPKG_ARCHITECTURE%"=="x86" (
+            set "VS_ARCH=x86"
+            set "CMAKE_ARCH=Win32"
           )
 
           for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -requires %VC_COMPONENT% -property installationPath`) do set "VS_PATH=%%i"
