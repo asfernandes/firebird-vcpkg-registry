@@ -58,10 +58,6 @@ The `firebird` port follows the library linkage requested by the vcpkg triplet:
 For example, `x64-linux` selects static linkage and `x64-linux-dynamic` selects shared linkage. Use the equivalent
 static or dynamic triplet for other target platforms.
 
-Static client library support is available in Firebird's upstream `master` branch. This registry currently builds
-Firebird v5.0.4, where it is not yet present, so the v5 port carries the support as
-`ports/firebird/static-build.patch`.
-
 The client can also load dependencies dynamically—most notably `icu` for time-zone handling—so those dependencies must
 be available as dynamic libraries or Firebird will fail to load them.
 

@@ -3,19 +3,24 @@ set(VCPKG_POLICY_ALLOW_DEBUG_SHARE enabled)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO FirebirdSQL/firebird
-    REF v5.0.4
-    SHA512 470e371733817b20d84a4dc45a23ca54fb82e150efbec17b3cd3e71d1867023c30dd0aaa83c807f4e03cf0403cd47eeb0b7df2a09a3be897a0f6dddc0bbeeb6a
+    REF v5.0.5
+    SHA512 6908ad0febe399c9ca9df016fd33198af41cbfffe9b4f91e160aab48a852cb2f946047a6125bb8db8e2d0137a4f632138c80d3915a56316e27a5dba902889f7b
     HEAD_REF master
     PATCHES
-        windows-vs2026-build-files.patch
-        windows-vs2026-build-script.patch
-        static-build.patch
         windows-paths.patch
-        windows-timeout.patch
-        tomcrypt-link.patch
         osx-icu-rpath.patch
         osx-unvcpkg.patch
 )
+
+# Only decNumber, ttmath and ICU's tzdata are used from the bundled third-party sources.
+file(GLOB FIREBIRD_EXTERN_DIRS LIST_DIRECTORIES true "${SOURCE_PATH}/extern/*" "${SOURCE_PATH}/extern/icu/*")
+list(REMOVE_ITEM FIREBIRD_EXTERN_DIRS
+    "${SOURCE_PATH}/extern/decNumber"
+    "${SOURCE_PATH}/extern/ttmath"
+    "${SOURCE_PATH}/extern/icu"
+    "${SOURCE_PATH}/extern/icu/tzdata"
+)
+file(REMOVE_RECURSE ${FIREBIRD_EXTERN_DIRS})
 
 if(VCPKG_TARGET_IS_WINDOWS)
     include("${CMAKE_CURRENT_LIST_DIR}/windows/portfile.cmake")
