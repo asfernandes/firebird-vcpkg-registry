@@ -1,4 +1,4 @@
-	# In Linux, we adjust rpaths to be more precise than what vcpkg does by default.
+# In Linux, we adjust rpaths to be more precise than what vcpkg does by default.
 set(VCPKG_FIXUP_ELF_RPATH OFF)
 #set(VCPKG_FIXUP_MACHO_RPATH OFF)
 
@@ -14,13 +14,14 @@ endif()
 set(FIREBIRD_CONFIGURE_OPTIONS
     --enable-client-only
     --enable-binreloc
-    --with-termlib=:libncurses.a
+    --without-cloop-generation
+    --with-system-boost
     --with-atomiclib=:libatomic.a
     --with-fbplugins=plugins/${PORT}
     --with-fbmsg=share/${PORT}
     --with-fbtzdata=share/${PORT}/tzdata
-    "CPPFLAGS=-I${CURRENT_INSTALLED_DIR}/include -I${CURRENT_HOST_INSTALLED_DIR}/include"
-    "CXXFLAGS=-I${CURRENT_INSTALLED_DIR}/include -I${CURRENT_HOST_INSTALLED_DIR}/include"
+    "CPPFLAGS=\$CPPFLAGS -I${CURRENT_INSTALLED_DIR}/include -I${CURRENT_HOST_INSTALLED_DIR}/include"
+    "CXXFLAGS=\$CXXFLAGS -I${CURRENT_INSTALLED_DIR}/include -I${CURRENT_HOST_INSTALLED_DIR}/include"
 )
 
 if(NOT "chacha" IN_LIST FEATURES)
@@ -34,10 +35,10 @@ vcpkg_configure_make(
     OPTIONS
         ${FIREBIRD_CONFIGURE_OPTIONS}
     OPTIONS_RELEASE
-        "LDFLAGS=-L${CURRENT_INSTALLED_DIR}/lib -L${CURRENT_HOST_INSTALLED_DIR}/lib"
+        "LDFLAGS=\$LDFLAGS -L${CURRENT_INSTALLED_DIR}/lib -L${CURRENT_HOST_INSTALLED_DIR}/lib"
     OPTIONS_DEBUG
         --enable-developer
-        "LDFLAGS=-L${CURRENT_INSTALLED_DIR}/debug/lib -L${CURRENT_INSTALLED_DIR}/lib -L${CURRENT_HOST_INSTALLED_DIR}/lib"
+        "LDFLAGS=\$LDFLAGS -L${CURRENT_INSTALLED_DIR}/debug/lib -L${CURRENT_INSTALLED_DIR}/lib -L${CURRENT_HOST_INSTALLED_DIR}/lib"
 )
 
 if(VCPKG_LIBRARY_LINKAGE STREQUAL "static")
@@ -57,15 +58,15 @@ if(NOT VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "release")
         DESTINATION "${CURRENT_PACKAGES_DIR}"
     )
 
-	file(GLOB FIREBIRD_RELEASE_LIBS
-		"${SOURCE_COPY_REL_PATH}/gen/Release/firebird/lib/libfbclient*"
-	)
+    file(GLOB FIREBIRD_RELEASE_LIBS
+        "${SOURCE_COPY_REL_PATH}/gen/Release/firebird/lib/libfbclient*"
+    )
 
-	file(
-		INSTALL ${FIREBIRD_RELEASE_LIBS}
-		DESTINATION "${CURRENT_PACKAGES_DIR}/lib"
-		USE_SOURCE_PERMISSIONS
-	)
+    file(
+        INSTALL ${FIREBIRD_RELEASE_LIBS}
+        DESTINATION "${CURRENT_PACKAGES_DIR}/lib"
+        USE_SOURCE_PERMISSIONS
+    )
 
     file(GLOB PLUGINS_FILES_RELEASE
         "${SOURCE_COPY_REL_PATH}/gen/Release/firebird/plugins/*"
@@ -104,15 +105,15 @@ endif()
 if(NOT VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "debug")
     set(SOURCE_COPY_DBG_PATH "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-dbg")
 
-	file(GLOB FIREBIRD_DEBUG_LIBS
-		"${SOURCE_COPY_DBG_PATH}/gen/Debug/firebird/lib/libfbclient*"
-	)
+    file(GLOB FIREBIRD_DEBUG_LIBS
+        "${SOURCE_COPY_DBG_PATH}/gen/Debug/firebird/lib/libfbclient*"
+    )
 
-	file(
-		INSTALL ${FIREBIRD_DEBUG_LIBS}
-		DESTINATION "${CURRENT_PACKAGES_DIR}/debug/lib"
-		USE_SOURCE_PERMISSIONS
-	)
+    file(
+        INSTALL ${FIREBIRD_DEBUG_LIBS}
+        DESTINATION "${CURRENT_PACKAGES_DIR}/debug/lib"
+        USE_SOURCE_PERMISSIONS
+    )
 
     file(GLOB PLUGINS_FILES_DEBUG
         "${SOURCE_COPY_DBG_PATH}/gen/Debug/firebird/plugins/*"
